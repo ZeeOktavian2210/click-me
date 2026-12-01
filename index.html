@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+  <title>INI YANG BIKIN ZERXES</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Comfortaa:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Lilita+One&family=Montserrat:wght@700&family=Pacifico&family=Playfair+Display:wght@700&family=Poppins:wght@700&family=Quicksand:wght@700&family=Satisfy&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: "Matcha Style";
+      src: url("MatchaStyle.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+
+      --warna-latar-1:   #1a1a2e;   
+      --warna-latar-2:   #16213e;   
+      --warna-tombol:    #e63965;   
+      --warna-teks-tombol: #ffffff; 
+      --warna-isi-love:  #e63965;   
+      --warna-garis-love:#ff4d79;   
+      --warna-teks-love: #ffffff;   
+      --warna-hiasan:    #ff8fab;  
+      --warna-love-kecil:#ff6b8b; 
+      --jenis-huruf:     "Matcha Style", "Lilita One", sans-serif;
+      --ketebalan-teks:  400;
+      
+      --lebar-love:      min(280px, 62vw);
+      --ukuran-tombol:   1.25rem;   
+      --ukuran-teks-besar: calc(var(--lebar-love) * 0.09);  
+      --ukuran-teks-biasa: calc(var(--lebar-love) * 0.052); 
+      --jarak-antar-baris: 4px;     
+      --posisi-teks:     -16px;     
+      --durasi-gambar:   4s;        
+      --durasi-hiasan:   0.9s;      
+
+      --delay-isi:       calc(var(--durasi-gambar) - 0.4s);
+      --delay-teks:      calc(var(--durasi-gambar) + 0.4s);
+      --delay-hiasan:    calc(var(--durasi-gambar) + 0.8s);
+      --delay-denyut:    calc(var(--durasi-gambar) + 1.4s);
+    }
+
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--warna-latar-1), var(--warna-latar-2));
+      font-family: var(--jenis-huruf);
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #btn {
+      font-family: inherit;
+      padding: 16px 44px;  
+      font-size: var(--ukuran-tombol);
+      font-weight: var(--ketebalan-teks);
+      color: var(--warna-teks-tombol);
+      background: var(--warna-tombol);
+      border: none;
+      border-radius: 50px; 
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(230, 57, 101, 0.45); 
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    #btn:hover  { transform: scale(1.06); }   
+    #btn:active { transform: scale(0.96); }   
+
+
+    #heart {
+      position: absolute;
+      width: var(--lebar-love);
+      aspect-ratio: 32 / 29.6;            
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #heart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;                  
+      filter: drop-shadow(0 0 12px rgba(255, 77, 121, 0.55));
+    }
+
+   
+    .outline {
+      fill: none;
+      stroke: var(--warna-garis-love);
+      stroke-width: 0.9;                
+      stroke-linecap: round;
+      stroke-dasharray: 100 200;
+      stroke-dashoffset: 100;
+    }
+
+   
+    .fill {
+      fill: var(--warna-isi-love);
+      opacity: 0;
+    }
+
+   
+    .hiasan path {
+      fill: none;
+      stroke: var(--warna-hiasan);
+      stroke-width: 1.5;                 
+      stroke-linecap: round;          
+      stroke-dasharray: 100 200;
+      stroke-dashoffset: 100;
+    }
+
+    .text {
+      position: relative;
+      display: flex;
+      flex-direction: column;           
+      align-items: center;
+      gap: var(--jarak-antar-baris);
+      margin-top: var(--posisi-teks);
+      text-align: center;
+      color: var(--warna-teks-love);
+      font-weight: var(--ketebalan-teks); 
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+    }
+    .text span {
+      display: block;
+      white-space: nowrap;               
+      font-size: var(--ukuran-teks-biasa);
+    }
+    .text span.besar {                  
+      font-size: var(--ukuran-teks-besar);
+    }
+
+  
+    #heart.show {
+      display: flex;
+      animation: denyut 1.3s var(--delay-denyut) ease-in-out infinite;
+    }
+    #heart.show .outline { animation: gambar var(--durasi-gambar) ease-in-out forwards; }
+    #heart.show .fill    { animation: muncul 1.2s var(--delay-isi) ease forwards; }
+    #heart.show .text    { animation: naik   1s   var(--delay-teks) ease forwards; }
+
+    #heart.show .hiasan path {
+      animation: gambar var(--durasi-hiasan) ease-out forwards;
+      animation-delay: var(--delay-hiasan);
+    }
+    #heart.show .hiasan path:nth-child(2) { animation-delay: calc(var(--delay-hiasan) + 0.25s); }
+    #heart.show .hiasan path:nth-child(3) { animation-delay: calc(var(--delay-hiasan) + 0.5s); }
+
+    @keyframes gambar { to { stroke-dashoffset: 0; } }
+    @keyframes muncul { to { opacity: 1; } }
+    @keyframes naik {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes denyut {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }  
+    }
+
+    
+    .float {
+      position: fixed;
+      bottom: -40px;
+      color: var(--warna-love-kecil);
+      pointer-events: none;
+      animation: melayang linear forwards;
+    }
+    @keyframes melayang {
+      to { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+
+    <button id="btn">Click Me</button>
+
+    <div id="heart" title="Klik untuk mengulang">
+
+      <svg viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+
+     
+        <path class="fill" d="M16 5.6C14.7 2.7 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.9 16 21.2 6.5-9.3 16-11.8 16-21.2C32 3.8 28.2 0 23.6 0 20.2 0 17.3 2.7 16 5.6z"/>
+        <path class="outline" pathLength="100" d="M16 5.6C17.3 2.7 20.2 0 23.6 0 28.2 0 32 3.8 32 8.4c0 9.4-9.5 11.9-16 21.2"/>
+        <path class="outline" pathLength="100" d="M16 5.6C14.7 2.7 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.9 16 21.2"/>
+
+        <g class="hiasan">
+          <path pathLength="100" d="M-2.6 8.4 Q-5.2 7 -7.8 4.6"/>
+          <path pathLength="100" d="M-3.2 12.6 Q-6 12.1 -9 12.6"/>
+          <path pathLength="100" d="M-2.6 16.8 Q-5.2 18.2 -7.8 20.6"/>
+        </g>
+
+        <g class="hiasan">
+          <path pathLength="100" d="M34.6 8.4 Q37.2 7 39.8 4.6"/>
+          <path pathLength="100" d="M35.2 12.6 Q38 12.1 41 12.6"/>
+          <path pathLength="100" d="M34.6 16.8 Q37.2 18.2 39.8 20.6"/>
+        </g>
+      </svg>
+
+     
+      <div class="text">
+        <span class="besar">I LOVE YOU</span>
+        <span>AYANGNYA AKU</span>
+        <span>SEMANGAT KERJA NYA</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script>
+   
+    const JEDA_LOVE_KECIL = 300;    
+    const SIMBOL = ["\u2665"];      
+
+
+    const btn = document.getElementById("btn");
+    const heart = document.getElementById("heart");
+    let timerMulai = null;   
+    let timerLoop = null;   
+
+   
+    const durasi = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--durasi-gambar")
+    );
+
+    
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      heart.classList.add("show");
+
+      
+      const mulai = (durasi + 0.4) * 1000;
+      timerMulai = setTimeout(() => {
+        timerLoop = setInterval(buatLoveKecil, JEDA_LOVE_KECIL);
+      }, mulai);
+    });
+
+    
+    heart.addEventListener("click", () => {
+      clearTimeout(timerMulai);
+      clearInterval(timerLoop);
+    
+      document.querySelectorAll(".float").forEach(el => el.remove());
+      heart.classList.remove("show");
+      btn.style.display = "inline-block";
+    });
+
+  
+    function buatLoveKecil() {
+      const el = document.createElement("div");
+      el.className = "float";
+      el.textContent = SIMBOL[Math.floor(Math.random() * SIMBOL.length)];
+      el.style.left = Math.random() * 100 + "vw";                  
+      el.style.fontSize = 14 + Math.random() * 26 + "px";           
+      el.style.animationDuration = 3 + Math.random() * 3 + "s";     
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6500);
+    }
+  </script>
+</body>
+</html>
